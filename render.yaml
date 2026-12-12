@@ -1,0 +1,43 @@
+# Demo gratuita en Render (plan free) con PostgreSQL en Neon (plan free).
+# La API y el frontend van como dos servicios; el frontend reenvía /api a la API,
+# igual que Caddy en producción. El despliegue completo en AWS sigue en infra/terraform.
+services:
+  - type: web
+    name: taskflow-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: demo
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    name: taskflow-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://taskflow-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
