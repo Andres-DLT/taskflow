@@ -37,7 +37,7 @@ services:
     routes:
       - type: rewrite
         source: /api/*
-        destination: https://taskflow-api.onrender.com/api/*
+        destination: https://taskflow-api-zjc6.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html
