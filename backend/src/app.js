@@ -1,11 +1,12 @@
 import express from 'express';
 import helmet from 'helmet';
 import pinoHttp from 'pino-http';
+import { createRateLimiter } from './rate-limit.js';
 import { tasksRouter } from './routes/tasks.js';
 
 const QUIET_PATHS = new Set(['/healthz', '/readyz', '/metrics']);
 
-export function createApp({ repo, logger, metrics, info }) {
+export function createApp({ repo, logger, metrics, info, writeLimit = {} }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1); // Un único salto: el reverse proxy (Caddy).
@@ -33,6 +34,9 @@ export function createApp({ repo, logger, metrics, info }) {
 
   app.get('/metrics', metrics.handler);
   app.get('/api/version', (_req, res) => res.json(info));
+  // La demo es pública: las escrituras se limitan por IP para evitar abuso.
+  const limitWrites = createRateLimiter(writeLimit);
+  app.use('/api/tasks', (req, res, next) => (req.method === 'GET' ? next() : limitWrites(req, res, next)));
   app.use('/api/tasks', tasksRouter(repo));
 
   app.use((_req, res) => res.status(404).json({ error: 'not_found' }));

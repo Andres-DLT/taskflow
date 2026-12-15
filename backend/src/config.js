@@ -23,6 +23,7 @@ export function loadConfig(env = process.env) {
     version: env.APP_VERSION ?? 'dev',
     commit: env.GIT_SHA ?? 'local',
     environment: env.APP_ENV ?? 'local',
+    writeLimit: { windowMs: 60_000, max: Number(env.WRITE_RATE_LIMIT_PER_MIN ?? 30) },
     shutdownTimeoutMs: Number(env.SHUTDOWN_TIMEOUT_MS ?? 10_000),
     db: env.DATABASE_URL
       ? { connectionString: env.DATABASE_URL, max: Number(env.DB_POOL_MAX ?? 10) }

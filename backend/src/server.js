@@ -13,6 +13,7 @@ const pool = createPool(config.db, logger);
 const app = createApp({
   repo: createPgTaskRepository(pool),
   logger,
+  writeLimit: config.writeLimit,
   metrics: createMetrics(),
   // instance = hostname del contenedor: permite ver qué réplica atendió la petición.
   info: {

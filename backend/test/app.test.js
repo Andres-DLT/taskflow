@@ -112,3 +112,21 @@ describe('API /api/tasks', () => {
     await request(app).post('/api/tasks').send({ title: 'x'.repeat(20_000) }).expect(413);
   });
 });
+
+describe('límite de escrituras', () => {
+  it('responde 429 al superar el máximo por ventana y deja pasar las lecturas', async () => {
+    const app = createApp({
+      repo: createMemoryTaskRepository(),
+      logger: createLogger({ level: 'silent' }),
+      metrics: createMetrics({ collectDefault: false }),
+      info: { version: 't', commit: 't' },
+      writeLimit: { windowMs: 60_000, max: 2 },
+    });
+    await request(app).post('/api/tasks').send({ title: 'a' }).expect(201);
+    await request(app).post('/api/tasks').send({ title: 'b' }).expect(201);
+    const res = await request(app).post('/api/tasks').send({ title: 'c' }).expect(429);
+    assert.equal(res.body.error, 'too_many_requests');
+    assert.ok(Number(res.headers['retry-after']) > 0);
+    await request(app).get('/api/tasks').expect(200);
+  });
+});

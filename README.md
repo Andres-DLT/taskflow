@@ -63,7 +63,7 @@ docker-compose.yml  Stack local "prod-like" (http://localhost:8080)
 deploy/             Lo que se sincroniza en /opt/app del servidor
   docker-compose.prod.yml, Caddyfile, monitoring/, scripts/, .env.example
 infra/terraform/    Infraestructura AWS por entorno (staging / production)
-.github/            CI, CD, deploy reutilizable, seguridad, Terraform, Dependabot
+.github/            CI, CD, deploy reutilizable, seguridad, Terraform (alertas de Dependabot activas, sin PRs automáticos)
 docs/RUNBOOK.md     Operación y respuesta a incidentes
 ```
 
@@ -251,3 +251,7 @@ runbook que toca.
 - RDS Multi-AZ y varias instancias detrás de un balanceador.
 - Logs centralizados y trazas con OpenTelemetry.
 - Pruebas de carga con k6 en staging.
+
+## Licencia
+
+MIT © 2026 Andres De La Torre F. Consulta [LICENSE](LICENSE).

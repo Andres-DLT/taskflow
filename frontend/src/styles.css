@@ -5,6 +5,7 @@
   --muted: #6b7280;
   --border: #e5e7eb;
   --accent: #2563eb;
+  --on-accent: #ffffff;
   --danger: #b91c1c;
   --ok: #15803d;
   color-scheme: light dark;
@@ -19,6 +20,7 @@
     --muted: #9ca3af;
     --border: #2a2f38;
     --accent: #60a5fa;
+    --on-accent: #0b1220;
     --danger: #f87171;
     --ok: #4ade80;
   }
@@ -71,7 +73,7 @@ button {
   border: 0;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 600;
   cursor: pointer;
 }
@@ -284,7 +286,7 @@ a {
   height: 26px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.8rem;
   font-weight: 700;
   display: flex;

@@ -24,9 +24,11 @@ LABEL org.opencontainers.image.title="taskflow-backend" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.licenses="MIT"
 
+# Parches de seguridad de Alpine publicados después de la imagen base (Trivy los exige).
 # tini como PID 1: reenvía señales (graceful shutdown) y recoge procesos zombis.
 # Se elimina npm/corepack: no se necesitan en runtime y reducen superficie de ataque y CVEs.
-RUN apk add --no-cache tini \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache tini \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
