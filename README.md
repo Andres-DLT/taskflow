@@ -34,6 +34,10 @@ flowchart LR
   db -. pg_dump diario .-> s3
 ```
 
+## Prueba guiada
+
+Crea una tarea con un nombre único y márcala como completada. Recarga para verificar que el estado se conserva y elimina únicamente tu tarea. La [demo en Render](render.yaml) permite comprobar la persistencia. La [infraestructura de AWS](infra/) y los [scripts de despliegue](deploy/) documentan un entorno distinto. Esta prueba tampoco valida una conmutación blue/green.
+
 ## Qué tiene
 
 - Una API REST con health checks, métricas para Prometheus, logs en JSON y apagado
