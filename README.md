@@ -1,5 +1,7 @@
 # TaskFlow
 
+[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de taskflow](https://andres-dlt.github.io/?lang=es&q=taskflow)
+
 **Demo:** https://taskflow-web-e5dk.onrender.com (plan gratuito de Render: la primera visita puede tardar un minuto en despertar)
 
 La app en sí es una lista de tareas (React, Node.js/Express y PostgreSQL). Lo que me
@@ -33,6 +35,10 @@ flowchart LR
   ghcr -. pull .-> EC2
   db -. pg_dump diario .-> s3
 ```
+
+## Guía del código
+
+Sigue una tarea desde [`frontend/`](frontend/) hasta [`backend/src/`](backend/src/) y revisa los cambios de esquema en [`backend/migrations/`](backend/migrations/). Para diagnosticar un despliegue consulta la guía operativa de [`docs/RUNBOOK.md`](docs/RUNBOOK.md) antes de modificar [`infra/`](infra/).
 
 ## Prueba guiada
 
