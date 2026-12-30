@@ -2,6 +2,8 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de taskflow](https://andres-dlt.github.io/?lang=es&q=taskflow)
 
+[Código](#guía-del-código) · [Inicio local](#1-en-local) · [2. GitHub](#2-github) · [Pendiente](#pendiente)
+
 **Demo:** https://taskflow-web-e5dk.onrender.com (plan gratuito de Render: la primera visita puede tardar un minuto en despertar)
 
 La app en sí es una lista de tareas (React, Node.js/Express y PostgreSQL). Lo que me
@@ -39,6 +41,10 @@ flowchart LR
 ## Guía del código
 
 Sigue una tarea desde [`frontend/`](frontend/) hasta [`backend/src/`](backend/src/) y revisa los cambios de esquema en [`backend/migrations/`](backend/migrations/). Para diagnosticar un despliegue consulta la guía operativa de [`docs/RUNBOOK.md`](docs/RUNBOOK.md) antes de modificar [`infra/`](infra/).
+
+### Comprobación práctica
+
+Para comprobar la instalación local, usa `bash deploy/scripts/smoke-test.sh http://localhost:8080` con el servicio `proxy` levantado. En GitHub, [el flujo de entrega](.github/workflows/cd.yml) condiciona el despliegue a `main` y `DEPLOY_ENABLED=true`. Un trabajo omitido por esa condición no prueba que se haya publicado una versión nueva.
 
 ## Prueba guiada
 
