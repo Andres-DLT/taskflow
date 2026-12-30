@@ -1,10 +1,10 @@
 # TaskFlow
 
-[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de taskflow](https://andres-dlt.github.io/?lang=es&q=taskflow)
+**[Probar TaskFlow](https://taskflow-web-e5dk.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=taskflow)
+
+Crea una tarea de prueba, márcala como completada y recarga. La interfaz envía la operación a la API y PostgreSQL conserva el estado. Recargar permite distinguir una actualización visual de un cambio guardado. Render puede tardar en iniciar. Elimina solo tu propia tarea.
 
 [Código](#guía-del-código) · [Inicio local](#1-en-local) · [2. GitHub](#2-github) · [Pendiente](#pendiente)
-
-**Demo:** https://taskflow-web-e5dk.onrender.com (plan gratuito de Render: la primera visita puede tardar un minuto en despertar)
 
 La app en sí es una lista de tareas (React, Node.js/Express y PostgreSQL). Lo que me
 interesaba era todo lo que hay alrededor para llevarla del portátil a producción:
