@@ -38,6 +38,10 @@ flowchart LR
   db -. pg_dump diario .-> s3
 ```
 
+## Despliegue automático en Render
+
+Cada envío a `main` activa tanto la web como la API, incluidos cambios fuera de `frontend` y `backend`. El [Blueprint de Render](render.yaml) conserva los directorios de compilación independientes y amplía los filtros a todo el repositorio. La [verificación](.github/workflows/verify-render.yml) compara el commit de la etiqueta `deploy-commit` del HTML con la [versión de la API](https://taskflow-api-zjc6.onrender.com/api/version) y la [versión servida a través de la web](https://taskflow-web-e5dk.onrender.com/api/version). También comprueba que la base de datos esté lista en `/readyz`. Las dos publicaciones pueden finalizar en momentos distintos.
+
 ## Guía del código
 
 Sigue una tarea desde [`frontend/`](frontend/) hasta [`backend/src/`](backend/src/) y revisa los cambios de esquema en [`backend/migrations/`](backend/migrations/). Para diagnosticar un despliegue consulta la guía operativa de [`docs/RUNBOOK.md`](docs/RUNBOOK.md) antes de modificar [`infra/`](infra/).
