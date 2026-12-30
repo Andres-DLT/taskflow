@@ -21,7 +21,7 @@ export function loadConfig(env = process.env) {
     port: Number(env.PORT ?? 3000),
     logLevel: env.LOG_LEVEL ?? 'info',
     version: env.APP_VERSION ?? 'dev',
-    commit: env.GIT_SHA ?? 'local',
+    commit: env.RENDER_GIT_COMMIT ?? env.GIT_SHA ?? 'local',
     environment: env.APP_ENV ?? 'local',
     writeLimit: { windowMs: 60_000, max: Number(env.WRITE_RATE_LIMIT_PER_MIN ?? 30) },
     shutdownTimeoutMs: Number(env.SHUTDOWN_TIMEOUT_MS ?? 10_000),

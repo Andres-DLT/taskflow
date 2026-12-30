@@ -8,6 +8,9 @@ services:
     plan: free
     region: virginia
     rootDir: backend
+    autoDeployTrigger: commit
+    buildFilter:
+      paths: ["**/*"]
     buildCommand: npm ci --omit=dev
     startCommand: npm run migrate && npm start
     healthCheckPath: /healthz
@@ -29,6 +32,9 @@ services:
     name: taskflow-web
     runtime: static
     rootDir: frontend
+    autoDeployTrigger: commit
+    buildFilter:
+      paths: ["**/*"]
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
