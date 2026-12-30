@@ -1,6 +1,6 @@
 # TaskFlow
 
-**[Probar TaskFlow](https://taskflow-web-e5dk.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=taskflow)
+**[Probar TaskFlow](https://taskflow-web-e5dk.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=taskflow) · [English guide](README.en.md)
 
 Crea una tarea de prueba, márcala como completada y recarga. La interfaz envía la operación a la API y PostgreSQL conserva el estado. Recargar permite distinguir una actualización visual de un cambio guardado. Render puede tardar en iniciar. Elimina solo tu propia tarea.
 
