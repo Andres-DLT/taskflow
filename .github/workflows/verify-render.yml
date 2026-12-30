@@ -1,0 +1,46 @@
+name: Verify Render deployment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'Andres-DLT/taskflow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - name: Check live Render revision
+        shell: python
+        run: |
+          import json, os, re, time, urllib.request as req
+          from urllib.error import URLError
+
+          sha = os.environ['GITHUB_SHA']
+          targets = [('taskflow-api-zjc6', '/api/version'), ('taskflow-api-zjc6', '/readyz'), ('taskflow-web-e5dk', '/'), ('taskflow-web-e5dk', '/api/version')]
+
+          def check(host, path):
+              with req.urlopen('https://' + host + '.onrender.com' + path, timeout=30) as response:
+                  body = response.read().decode()
+                  if path == '/':
+                      return f'name="deploy-commit" content="{sha}"' in body
+                  if path == '/readyz':
+                      return json.loads(body)['status'] == 'ready'
+                  return json.loads(body)['commit'] == sha
+
+          deadline = time.monotonic() + 780
+          while time.monotonic() < deadline:
+              try:
+                  if all(check(host, path) for host, path in targets):
+                      print('Healthy production revision', sha)
+                      break
+                  ref = os.environ['GITHUB_REPOSITORY'] + '/git/ref/heads/main'
+                  with req.urlopen('https://api.github.com/repos/' + ref, timeout=10) as response:
+                      if json.load(response)['object']['sha'] != sha:
+                          print('Superseded by a newer main push')
+                          break
+              except (URLError, TimeoutError, ValueError, KeyError, ConnectionError) as error:
+                  print('Retrying after', type(error).__name__)
+              time.sleep(15)
+          else:
+              raise SystemExit('Render did not serve the expected healthy revision ' + sha)
